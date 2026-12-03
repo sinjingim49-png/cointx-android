@@ -58,12 +58,15 @@ jobs:
           cores: 4
           disk-size: 6000M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash ci/test.sh
       - name: Publish results to ci-results branch
         if: always()
         run: |
           mkdir -p /tmp/res && cp -r results/. /tmp/res/ 2>/dev/null || true
+          sudo dmesg | tail -80 > /tmp/res/host_dmesg.txt 2>&1 || true
+          free -m > /tmp/res/host_mem.txt; ls ~/.android/avd/*.avd/*.log 2>/dev/null; tail -c 20000 /tmp/emulator.log > /tmp/res/emulator_tail.txt 2>/dev/null || true
+          [ -f results/logcat_stream.txt ] && tail -c 400000 results/logcat_stream.txt > /tmp/res/logcat_stream.txt || true
           cp build.log /tmp/res/ 2>/dev/null || true
           if [ -d out ]; then cp out/cointx-unsigned-aligned.apk out/buildtools.txt /tmp/res/ 2>/dev/null || true; split -b 700k out/apksigner.jar /tmp/res/apksigner.jar.part- 2>/dev/null || true; fi
           cd /tmp && rm -rf cr
