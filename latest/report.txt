@@ -1,0 +1,40 @@
+== device: 14 sdk 34 webview:     versionName=113.0.5672.136
+== DEBUG BUILD (deep test) ==
+Success
+Starting: Intent { cmp=com.cointx.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.cointx.app/.MainActivity
+TotalTime: 4227
+WaitTime: 4243
+Complete
+pid=3562
+Traceback (most recent call last):
+  File "/home/runner/work/cointx-android/cointx-android/ci/cdp.py", line 20, in <module>
+    ws = websocket.create_connection(pages[0]['webSocketDebuggerUrl'], timeout=90)
+  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_core.py", line 734, in create_connection
+    websock.connect(url, **options)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_core.py", line 284, in connect
+    self.handshake_response = handshake(self.sock, url, *addrs, **options)
+                              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_handshake.py", line 73, in handshake
+    status, resp = _get_resp_headers(sock)
+                   ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/websocket/_handshake.py", line 173, in _get_resp_headers
+    raise WebSocketBadStatusException(
+    ...<5 lines>...
+    )
+websocket._exceptions.WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'content-length': '239', 'content-type': 'text/html'} -+-+- Rejected an incoming WebSocket connection from the http://127.0.0.1:9222 origin. Use the command line flag --remote-allow-origins=http://127.0.0.1:9222 to allow connections from this origin or --remote-allow-origins=* to allow all origins.
+[debug] console errors: 7 | crash lines: 0
+Starting: Intent { cmp=com.cointx.app/.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.cointx.app/.MainActivity
+TotalTime: 0
+WaitTime: 44
+Complete
+[d2] after back: 
+[d2] after many backs: 
+[d2] alive pid: 
