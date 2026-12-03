@@ -1,10 +1,10 @@
 == device: Android 14 (sdk 34) webview versionName=113.0.5672.136
-  mem: MemTotal: 4016092 kB MemFree: 187676 kB 
+  mem: MemTotal: 4016092 kB MemFree: 351060 kB 
 == DEBUG BUILD (deep test) ==
 Success
 Status: ok
-TotalTime: 3918
-pid=3576
+TotalTime: 3739
+pid=3601
 initial {"route":"#home","w":412,"sw":412,"hdrTop":0,"hdrPos":"fixed","page":"p-home","title":"Trade smarter,pay less.","ua":true}
 OK  home {"route": "#home", "w": 412, "sw": 412, "hdrTop": 0, "hdrPos": "fixed", "page": "p-home", "title": "Trade smarter,pay less.", "ua": true}
 OK  trade {"route": "#trade", "w": 412, "sw": 412, "hdrTop": 0, "hdrPos": "fixed", "page": "p-trade", "title": "", "ua": true}
@@ -21,28 +21,29 @@ OK  ai-coach {"route": "#ai-coach", "w": 412, "sw": 412, "hdrTop": 0, "hdrPos": 
 OK  login {"route": "#login", "w": 412, "sw": 412, "hdrTop": 0, "hdrPos": "fixed", "page": "p-login", "title": "Log in", "ua": true}
 OK  signup {"route": "#signup", "w": 412, "sw": 412, "hdrTop": 0, "hdrPos": "fixed", "page": "p-signup", "title": "Sign up", "ua": true}
 drawer opens
-back x1 -> #trade (expect #arena) | back x2 -> #trade (expect #home)
+after taps -> #trade
+back x1 -> #arena (expect #arena) | back x2 -> #home (expect #home)
 ko nav  | title 인디케이터
-external link -> resumed: topResumedActivity=ActivityRecord{6367822 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
+external link -> resumed: topResumedActivity=ActivityRecord{31077d1 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
 JS exceptions: 0
 routes with problems: 0
-[debug] console errors: 56 | crash lines: 0
+[debug] console errors: 54 | crash lines: 0
 Status: ok
 TotalTime: 0
-  mem: MemTotal: 4016092 kB MemFree: 297752 kB 
-[d2] after one back: topResumedActivity=ActivityRecord{2e29885 u0 com.cointx.app/.MainActivity t8}
-[d2] after many backs: topResumedActivity=ActivityRecord{6367822 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
-[d2] alive pid: 3576
+  mem: MemTotal: 4016092 kB MemFree: 387288 kB 
+[d2] after one back: topResumedActivity=ActivityRecord{8b2ae21 u0 com.cointx.app/.MainActivity t8}
+[d2] after many backs: topResumedActivity=ActivityRecord{31077d1 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
+[d2] alive pid: 3601
 [d2] console errors: 51 | crash lines: 0
 == RELEASE APK DOWNLOADED FROM https://cointx-hp.netlify.app/apk/cointx-1.0.0.apk ==
 downloaded bytes: 58612 sha256: 7ab27d57e85abf71503e6a27f08a892477664d71be9f1d6ed3b16daabf0ce7f5 expected: 7ab27d57e85abf71503e6a27f08a892477664d71be9f1d6ed3b16daabf0ce7f5
 Success
 installed: package:com.cointx.app versionName=1.0.0
 Status: ok
-TotalTime: 1334
-  mem: MemTotal: 4016092 kB MemFree: 348440 kB 
-[rel] after one back: topResumedActivity=ActivityRecord{ffd5019 u0 com.cointx.app/.MainActivity t11}
-[rel] after many backs: topResumedActivity=ActivityRecord{6367822 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
-[rel] alive pid: 8108
-[rel] console errors: 56 | crash lines: 0
+TotalTime: 1079
+  mem: MemTotal: 4016092 kB MemFree: 437940 kB 
+[rel] after one back: topResumedActivity=ActivityRecord{22b1f61 u0 com.cointx.app/.MainActivity t11}
+[rel] after many backs: topResumedActivity=ActivityRecord{31077d1 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
+[rel] alive pid: 8113
+[rel] console errors: 54 | crash lines: 0
 == DONE ==
