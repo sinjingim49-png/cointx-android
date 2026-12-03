@@ -1,0 +1,68 @@
+name: android
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android
+  cancel-in-progress: true
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: unzip -o -q android.zip -d . && ls -la
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build debug + release
+        working-directory: android
+        run: gradle --no-daemon --stacktrace assembleDebug assembleRelease 2>&1 | tee ../build.log
+      - name: Align release, collect outputs
+        run: |
+          set -e
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          mkdir -p out results
+          $BT/zipalign -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk out/cointx-unsigned-aligned.apk
+          $BT/zipalign -c -p 4 out/cointx-unsigned-aligned.apk && echo aligned-ok
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/
+          cp $BT/lib/apksigner.jar out/
+          basename $BT > out/buildtools.txt
+          ls -la out
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Python deps
+        run: pip install websocket-client
+      - name: Test on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash ci/test.sh
+      - name: Publish results to ci-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cp -r results/. /tmp/res/ 2>/dev/null || true
+          cp build.log /tmp/res/ 2>/dev/null || true
+          if [ -d out ]; then cp out/cointx-unsigned-aligned.apk out/buildtools.txt /tmp/res/ 2>/dev/null || true; split -b 700k out/apksigner.jar /tmp/res/apksigner.jar.part- 2>/dev/null || true; fi
+          cd /tmp && rm -rf cr
+          if git clone -q --depth 1 --branch ci-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" cr; then cd cr; else mkdir cr && cd cr && git init -q && git checkout -q -b ci-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; fi
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          rm -rf latest && mkdir latest && cp -r /tmp/res/. latest/
+          echo "${{ github.run_number }} ${{ github.sha }} ${{ job.status }}" > latest/RUN
+          git add -A && git commit -q -m "results run ${{ github.run_number }}" && git push -q origin ci-results
